@@ -99,7 +99,7 @@ CameraPublisher::CameraPublisher(
   impl_->info_pub_ = rclcpp::create_publisher<sensor_msgs::msg::CameraInfo>(
     parameters_interface,
     topics_interface,
-    info_topic, custom_qos);
+    info_topic, custom_qos, pub_options);
 }
 
 size_t CameraPublisher::getNumSubscribers() const
@@ -211,6 +211,20 @@ void CameraPublisher::publish(
   info->header.stamp = stamp;
   impl_->image_pub_.publish(std::move(image));
   impl_->info_pub_->publish(std::move(info));
+}
+
+void CameraPublisher::publish(
+  const JpegSource & jpeg, const RawImageSource & raw,
+  const sensor_msgs::msg::CameraInfo & info) const
+{
+  if (!impl_ || !impl_->isValid()) {
+    RCLCPP_FATAL(
+      rclcpp::get_logger("image_transport"), "Call to publish() on an invalid CameraPublisher");
+    return;
+  }
+
+  impl_->image_pub_.publish(jpeg, raw);
+  impl_->info_pub_->publish(info);
 }
 
 void CameraPublisher::shutdown()

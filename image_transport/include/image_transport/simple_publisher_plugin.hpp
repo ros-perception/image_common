@@ -139,6 +139,12 @@ protected:
   /// Shared pointer to the internal rclcpp publisher for transport message type M.
   typedef typename rclcpp::Publisher<M>::SharedPtr PublisherT;
 
+  /// Publish an already prepared message on this plugin's advertised topic.
+  void publishTransportMessage(const M & message) const
+  {
+    simple_impl_->pub_->publish(message);
+  }
+
   //! Generic function for publishing the internal message type.
   typedef std::function<void (const M &)> PublishFn;
 

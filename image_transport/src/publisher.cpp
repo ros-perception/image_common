@@ -235,6 +235,43 @@ void Publisher::publish(sensor_msgs::msg::Image::UniquePtr message) const
   }
 }
 
+JpegPublisherPlugin::~JpegPublisherPlugin() = default;
+
+void Publisher::publish(const JpegSource & jpeg, const RawImageSource & raw) const
+{
+  if (!impl_ || !impl_->isValid()) {
+    RCLCPP_FATAL(
+      rclcpp::get_logger("image_transport"), "Call to publish() on an invalid Publisher");
+    return;
+  }
+
+  std::optional<sensor_msgs::msg::CompressedImage::ConstSharedPtr> encoded;
+  std::optional<sensor_msgs::msg::Image::ConstSharedPtr> pixels;
+  for (const auto & pub : impl_->publishers_) {
+    if (pub->getNumSubscribers() == 0) {
+      continue;
+    }
+    auto * passthrough = dynamic_cast<JpegPublisherPlugin *>(pub.get());
+    if (jpeg && passthrough && passthrough->acceptsJpeg()) {
+      if (!encoded) {
+        encoded = jpeg();
+      }
+      if (*encoded && !(*encoded)->data.empty()) {
+        passthrough->publishJpeg(**encoded);
+        continue;
+      }
+    }
+    if (raw) {
+      if (!pixels) {
+        pixels = raw();
+      }
+      if (*pixels) {
+        pub->publishPtr(*pixels);
+      }
+    }
+  }
+}
+
 void Publisher::shutdown()
 {
   if (impl_) {

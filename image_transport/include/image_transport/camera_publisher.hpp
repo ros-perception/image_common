@@ -41,6 +41,7 @@
 #include "sensor_msgs/msg/image.hpp"
 #include "sensor_msgs/msg/camera_info.hpp"
 
+#include "image_transport/jpeg_source.hpp"
 #include "image_transport/node_interfaces.hpp"
 #include "image_transport/single_subscriber_publisher.hpp"
 #include "image_transport/visibility_control.hpp"
@@ -145,6 +146,24 @@ public:
     sensor_msgs::msg::Image::UniquePtr image,
     sensor_msgs::msg::CameraInfo::UniquePtr info,
     rclcpp::Time stamp) const;
+
+  /// Forward an existing JPEG with its matching calibration. Supply raw pixels
+  /// on demand when other subscribed transports also need this capture.
+  void publish(
+    const sensor_msgs::msg::CompressedImage::ConstSharedPtr & jpeg,
+    const sensor_msgs::msg::CameraInfo & info, const RawImageSource & raw = {}) const
+  {
+    publish([&jpeg]() {return jpeg;}, raw, info);
+  }
+
+  /// Publish a camera-supplied JPEG wherever supported, and raw pixels elsewhere.
+  /// Each nonempty supplier is called synchronously at most once, on demand.
+  /// If JPEG is unavailable, subscribed transports fall back to the raw supplier.
+  /// Both images must carry the acquisition header in info.
+  IMAGE_TRANSPORT_PUBLIC
+  void publish(
+    const JpegSource & jpeg, const RawImageSource & raw,
+    const sensor_msgs::msg::CameraInfo & info) const;
 
   /*!
    * \brief Shutdown the advertisements associated with this Publisher.
