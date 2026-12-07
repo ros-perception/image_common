@@ -73,6 +73,10 @@ struct CameraSubscriber::Impl
   {
     if (!unsubscribed_) {
       unsubscribed_ = true;
+      // Stop the synchronization check first: it uses the subscriptions.
+      if (check_synced_timer_) {
+        check_synced_timer_->cancel();
+      }
       image_sub_.unsubscribe();
       info_sub_.unsubscribe();
     }
@@ -80,6 +84,9 @@ struct CameraSubscriber::Impl
 
   void checkImagesSynchronized()
   {
+    if (unsubscribed_) {
+      return;
+    }
     int threshold = 3 * both_received_;
     if (image_received_ > threshold || info_received_ > threshold) {
       RCLCPP_WARN(
