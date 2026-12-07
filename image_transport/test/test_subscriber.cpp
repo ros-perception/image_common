@@ -28,8 +28,10 @@
 
 #include <gtest/gtest.h>
 
-#include <string>
+#include <chrono>
 #include <memory>
+#include <string>
+#include <thread>
 
 #include "rclcpp/rclcpp.hpp"
 
@@ -85,6 +87,47 @@ TEST_F(TestSubscriber, camera_sub_shutdown) {
     0u);
   EXPECT_EQ(node_->get_node_graph_interface()->count_subscribers(
     "camera/camera_info"), 0u);
+}
+
+TEST_F(TestSubscriber, camera_sub_shutdown_unsynchronized) {
+  using namespace std::chrono_literals;
+
+  std::function<void(
+      const sensor_msgs::msg::Image::ConstSharedPtr &,
+      const sensor_msgs::msg::CameraInfo::ConstSharedPtr &)> fcn =
+    [](const auto & msg, const auto &) {(void)msg;};
+
+  auto sub = image_transport::create_camera_subscription(*node_, "camera/image", fcn, "raw",
+    rclcpp::SystemDefaultsQoS());
+  EXPECT_NE(static_cast<void *>(sub), nullptr);
+  EXPECT_EQ(sub.getInfoTopic(), "/camera/camera_info");
+
+  // Publish images without camera_info, so that the topics look unsynchronized.
+  auto pub = node_->create_publisher<sensor_msgs::msg::Image>(
+    "camera/image", rclcpp::SystemDefaultsQoS());
+
+  rclcpp::executors::SingleThreadedExecutor executor;
+  executor.add_node(node_->get_node_base_interface());
+
+  auto start = std::chrono::steady_clock::now();
+  while (std::chrono::steady_clock::now() - start < 500ms) {
+    pub->publish(sensor_msgs::msg::Image());
+    executor.spin_some();
+    std::this_thread::sleep_for(10ms);
+  }
+
+  sub.shutdown();
+  EXPECT_EQ(static_cast<void *>(sub), nullptr);
+  EXPECT_EQ(sub.getInfoTopic(), "");
+  EXPECT_EQ(sub.getNumPublishers(), 0u);
+
+  // The synchronization check runs every second.
+  // It must not use the subscriptions after shutdown().
+  start = std::chrono::steady_clock::now();
+  while (std::chrono::steady_clock::now() - start < 1500ms) {
+    executor.spin_some();
+    std::this_thread::sleep_for(10ms);
+  }
 }
 
 TEST_F(TestSubscriber, callback_groups) {
