@@ -2,6 +2,13 @@
 Changelog for package image_transport
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+6.4.11 (2026-12-08)
+-------------------
+
+* Remove the ``unsubscribed_`` flag from ``CameraSubscriber`` and make ``getInfoTopic()`` and ``getNumPublishers()`` safe to call after shutdown (`#479 <https://github.com/ros-perception/image_common/issues/479>`_) (`#481 <https://github.com/ros-perception/image_common/issues/481>`_)
+* Stop the ``CameraSubscriber`` sync check timer on shutdown (`#475 <https://github.com/ros-perception/image_common/issues/475>`_) (`#476 <https://github.com/ros-perception/image_common/issues/476>`_)
+* Contributors: Alejandro Hernández Cordero, Chris Lalancette
+
 6.4.10 (2026-06-05)
 -------------------
 

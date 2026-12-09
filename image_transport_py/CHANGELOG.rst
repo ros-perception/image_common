@@ -2,6 +2,12 @@
 Changelog for package image_transport_py
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+6.4.11 (2026-12-08)
+-------------------
+
+* Improve ``Image`` C++/Python conversion efficiency (`#436 <https://github.com/ros-perception/image_common/issues/436>`_) (`#468 <https://github.com/ros-perception/image_common/issues/468>`_)
+* Contributors: Alejandro Hernández Cordero, Martin Pecka
+
 6.4.10 (2026-06-05)
 -------------------
 * Removed build status

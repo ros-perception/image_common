@@ -2,6 +2,12 @@
 Changelog for package camera_calibration_parsers
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+6.4.11 (2026-12-08)
+-------------------
+
+* Reject YAML calibrations with invalid matrix sizes (`#453 <https://github.com/ros-perception/image_common/issues/453>`_) (`#458 <https://github.com/ros-perception/image_common/issues/458>`_)
+* Contributors: Alejandro Hernández Cordero
+
 6.4.10 (2026-06-05)
 -------------------
 
