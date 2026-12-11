@@ -2,6 +2,26 @@
 Changelog for package camera_info_manager
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Remove dead experimental filesystem define from camera_info_manager (`#474 <https://github.com/ros-perception/image_common/issues/474>`_)
+  `_SILENCE_EXPERIMENTAL_FILESYSTEM_DEPRECATION_WARNING` is only needed to
+  include `<experimental/filesystem>` with MSVC. `camera_info_manager`
+  used to include it through its own `filesystem_helper.hpp`, but that
+  was replaced with `rcpputils`' helper in
+  https://github.com/ros-perception/image_common/pull/157. Nothing
+  includes `<experimental/filesystem>` anymore, so the define is not
+  needed.
+* Ros wiki migration camera info manager rolling (`#469 <https://github.com/ros-perception/image_common/issues/469>`_)
+  This content was automatically converted from the ROS Wiki page
+  https://wiki.ros.org/camera_info_manager (source: pages/camera_info_manager/revisions/00000045) into GitHub Markdown format.
+  Co-authored-by: Tully Foote <tully.foote@gmail.com>
+* Stop camera_info_manager tests touching real files (`#452 <https://github.com/ros-perception/image_common/issues/452>`_)
+* camera_info_manager: add tests for uncovered code paths (`#449 <https://github.com/ros-perception/image_common/issues/449>`_)
+* camera_info_manager: report set_camera_info save errors to the client (`#447 <https://github.com/ros-perception/image_common/issues/447>`_)
+* camera_info_manager: remove unreachable code (`#451 <https://github.com/ros-perception/image_common/issues/451>`_)
+* Contributors: Alejandro Hernández Cordero, Christophe Bedard
+
 7.0.5 (2026-10-22)
 ------------------
 

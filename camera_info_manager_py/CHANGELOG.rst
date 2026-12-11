@@ -2,6 +2,21 @@
 Changelog for package camera_info_manager_py
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* camera_info_manager_py: add tests for uncovered code paths (`#450 <https://github.com/ros-perception/image_common/issues/450>`_)
+* camera_info_manager_py: fix swapped interpolation weights (`#448 <https://github.com/ros-perception/image_common/issues/448>`_)
+* camera_info_manager: remove unreachable code (`#451 <https://github.com/ros-perception/image_common/issues/451>`_)
+* Add the PyYAML type stubs as a test dependency of camera_info_manager_py. (`#441 <https://github.com/ros-perception/image_common/issues/441>`_)
+  camera_info_manager.py imports yaml, and the mypy test runs with
+  --ament-strict, so it fails with "Library stubs not installed for
+  yaml" wherever the stubs are not already present.  That is the case
+  in the buildfarm PR jobs, which only install declared dependencies,
+  so the Rpr jobs for this repository have been failing on this test.
+  Declare python3-types-pyyaml, as launch and rclpy already do.
+  Co-authored-by: Claude Fable 5.1 <noreply@anthropic.com>
+* Contributors: Alejandro Hernández Cordero, Chris Lalancette
+
 7.0.5 (2026-10-22)
 ------------------
 

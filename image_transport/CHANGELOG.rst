@@ -2,6 +2,33 @@
 Changelog for package image_transport
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Remove the unsubscribed\_ flag from CameraSubscriber (`#479 <https://github.com/ros-perception/image_common/issues/479>`_)
+  The flag duplicated state that the subscriptions already hold:
+  shutdown() destroys them, and every step of shutdown() is safe to
+  repeat.  Use the camera_info subscription as the validity check instead.
+  With the timer cancelled in shutdown(), the early return in
+  checkImagesSynchronized() is not needed, so remove it.
+  Also make getInfoTopic() and getNumPublishers() safe to call after
+  shutdown(); they dereferenced the destroyed camera_info subscription.
+  Add a test that shuts down a CameraSubscriber with unsynchronized
+  topics and spins past the next synchronization check.
+  Co-authored-by: Claude Fable 5.2 <noreply@anthropic.com>
+* Stop the cameraSubscriber sync check timer on shutdown (`#475 <https://github.com/ros-perception/image_common/issues/475>`_)
+* Remove message_filters deprecation workaround from CameraSubscriber (`#473 <https://github.com/ros-perception/image_common/issues/473>`_)
+  `message_filters/subscriber.hpp` used to have deprecated declarations,
+  so MSVC's C4996 warnings were disabled around its include and around
+  the `message_filters::Subscriber` member. Those deprecations were
+  removed in https://github.com/ros2/message_filters/pull/177, so this
+  workaround is not needed anymore.
+* Remove custom ament_cppcheck usage. (`#440 <https://github.com/ros-perception/image_common/issues/440>`_)
+  ament_cppcheck has been effectively dead since 2022, when it was disabled for
+  the 2.x versions having very long scan times.  We haven't seemed to miss it
+  in the intervening 4 years, so I think it is time to stop using it at all.
+  Remove the custom ament_cppcheck setup in this repository.
+* Contributors: Alejandro Hernández Cordero, Chris Lalancette, Christophe Bedard
+
 7.0.5 (2026-10-22)
 ------------------
 
