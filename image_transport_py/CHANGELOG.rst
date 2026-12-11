@@ -2,8 +2,8 @@
 Changelog for package image_transport_py
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+7.1.0 (2026-12-11)
+------------------
 * Remove custom ament_cppcheck usage. (`#440 <https://github.com/ros-perception/image_common/issues/440>`_)
   ament_cppcheck has been effectively dead since 2022, when it was disabled for
   the 2.x versions having very long scan times.  We haven't seemed to miss it

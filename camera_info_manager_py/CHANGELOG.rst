@@ -2,8 +2,8 @@
 Changelog for package camera_info_manager_py
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+7.1.0 (2026-12-11)
+------------------
 * camera_info_manager_py: add tests for uncovered code paths (`#450 <https://github.com/ros-perception/image_common/issues/450>`_)
 * camera_info_manager_py: fix swapped interpolation weights (`#448 <https://github.com/ros-perception/image_common/issues/448>`_)
 * camera_info_manager: remove unreachable code (`#451 <https://github.com/ros-perception/image_common/issues/451>`_)

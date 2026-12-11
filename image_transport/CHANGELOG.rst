@@ -2,8 +2,8 @@
 Changelog for package image_transport
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+7.1.0 (2026-12-11)
+------------------
 * Remove the unsubscribed\_ flag from CameraSubscriber (`#479 <https://github.com/ros-perception/image_common/issues/479>`_)
   The flag duplicated state that the subscriptions already hold:
   shutdown() destroys them, and every step of shutdown() is safe to

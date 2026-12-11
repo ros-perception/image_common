@@ -2,8 +2,8 @@
 Changelog for package camera_calibration_parsers
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+7.1.0 (2026-12-11)
+------------------
 * Fix remaining camera_calibration_parsers crashes and raise coverage (`#455 <https://github.com/ros-perception/image_common/issues/455>`_)
 * Reject malformed INI calibrations (`#454 <https://github.com/ros-perception/image_common/issues/454>`_)
 * Reject YAML calibrations with invalid matrix sizes (`#453 <https://github.com/ros-perception/image_common/issues/453>`_)

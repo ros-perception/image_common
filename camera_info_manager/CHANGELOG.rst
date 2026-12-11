@@ -2,8 +2,8 @@
 Changelog for package camera_info_manager
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+7.1.0 (2026-12-11)
+------------------
 * Remove dead experimental filesystem define from camera_info_manager (`#474 <https://github.com/ros-perception/image_common/issues/474>`_)
   `_SILENCE_EXPERIMENTAL_FILESYSTEM_DEPRECATION_WARNING` is only needed to
   include `<experimental/filesystem>` with MSVC. `camera_info_manager`
